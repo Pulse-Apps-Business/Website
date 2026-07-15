@@ -34,8 +34,10 @@
     /* accents */
     --pulse:     #34d399;   /* brand signal green */
     --pulse-dim: rgba(52,211,153,0.14);
-    --data:      #38bdf8;   /* DataDrop  — data/cool   */
-    --imali:     #f5b642;   /* Imali     — money/warm  */
+--data:      #38bdf8;   /* DataDrop  — data/cool   */
+--imali:     #f5b642;   /* Imali     — money/warm  */
+--palette:   #c084fc;   /* Palette   — music/creative */
+--cardvault: #f87171;   /* CardVault — cards/utility  */
 
     /* type */
     --display: "Space Grotesk", system-ui, sans-serif;
@@ -597,7 +599,7 @@
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">// Products</span>
-        <h2>Two tools, shipping now</h2>
+        <h2>Four tools, shipping now</h2>
         <p>Each Pulse Apps product solves one concrete problem end to end — built to be self-hosted, owned, and run without a team.</p>
       </div>
 
@@ -656,6 +658,55 @@
  	 <a class="link link--muted" href="https://github.com/Pulse-Apps-Business/Imali" target="_blank" rel="noopener">
    	 GitHub <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" 	stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
+  <!-- CardVault -->
+        <article class="card" style="--accent: var(--cardvault);">
+          <div class="card__top">
+            <span class="tag">Utility</span>
+            <span class="status">Live</span>
+          </div>
+          <h3>CardVault</h3>
+          <p class="card__desc">
+            Your loyalty cards, business cards, IDs, and drivers licenses — all in one place.
+            Share cards with friends and family. Track points and last spend locations. Built because Stocard shut down and left millions stranded.
+          </p>
+          <ul class="feat">
+            <li>Store loyalty, business, and ID cards</li>
+            <li>Share cards with friends and family</li>
+            <li>Track points and last spend location</li>
+            <li>No ads, no upselling — just your cards</li>
+          </ul>
+          <div class="endpoint">Built on <span>ASP.NET Core · Railway</span></div>
+          <div class="card__links">
+            <a class="link" href="https://cardvault-production-b835.up.railway.app" target="_blank" rel="noopener">
+              Open live <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Palette -->
+        <article class="card" style="--accent: var(--palette);">
+          <div class="card__top">
+            <span class="tag">Music</span>
+            <span class="status">In development</span>
+          </div>
+          <h3>Palette</h3>
+          <p class="card__desc">
+            A discovery platform for finding local artists and musicians in your area.
+            Built to connect communities with the talent on their doorstep.
+          </p>
+          <ul class="feat">
+            <li>Discover local artists and musicians</li>
+            <li>Browse by genre and location</li>
+            <li>Artist profiles and portfolios</li>
+            <li>Connect directly with talent</li>
+          </ul>
+          <div class="endpoint">Built on <span>ASP.NET Core · PostgreSQL</span></div>
+          <div class="card__links">
+            <a class="link" href="https://palette-production-23ae.up.railway.app" target="_blank" rel="noopener">
+              Preview <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
 </div>
         </article>
 
