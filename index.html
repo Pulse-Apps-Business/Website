@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pulse Apps — Systems & automation tools for small businesses</title>
-<meta name="description" content="Pulse Apps builds lightweight automation and systems tools for small businesses. Capture, move, and transform your data without the busywork." />
+<title>Pulse Apps — Software built with pulse</title>
+<meta name="description" content="Pulse Apps is an independent software studio in Pretoria, South Africa. We build focused tools that solve real problems." />
 
-<!-- Open Graph (nice link previews when shared) -->
 <meta property="og:title" content="Pulse Apps" />
-<meta property="og:description" content="Lightweight automation and systems tools for small businesses." />
+<meta property="og:description" content="An independent software studio building focused tools that solve real problems." />
 <meta property="og:type" content="website" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,45 +15,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <style>
-  /* ============================================================
-     PULSE APPS — design tokens
-     ============================================================ */
   :root {
-    /* palette */
-    --bg:        #0a0a0f;   /* near-black, faint blue cast */
+    --bg:        #0a0a0f;
     --bg-soft:   #101017;
-    --surface:   #14141c;   /* cards */
-    --surface-2: #181822;
+    --surface:   #14141c;
     --line:      rgba(255,255,255,0.08);
     --line-soft: rgba(255,255,255,0.05);
     --text:      #f5f5f7;
     --text-dim:  #9a9aab;
     --text-mute: #6b6b7a;
 
-    /* accents */
-    --pulse:     #34d399;   /* brand signal green */
+    --pulse:     #34d399;
     --pulse-dim: rgba(52,211,153,0.14);
---data:      #38bdf8;   /* DataDrop  — data/cool   */
---imali:     #f5b642;   /* Imali     — money/warm  */
---palette:   #c084fc;   /* Palette   — music/creative */
---cardvault: #f87171;   /* CardVault — cards/utility  */
+    --data:      #38bdf8;
+    --imali:     #f5b642;
+    --palette:   #c084fc;
+    --cardvault: #f87171;
 
-    /* type */
     --display: "Space Grotesk", system-ui, sans-serif;
     --body:    "Inter", system-ui, sans-serif;
     --mono:    "JetBrains Mono", ui-monospace, monospace;
 
-    /* layout */
     --maxw: 1080px;
     --gutter: 24px;
     --radius: 14px;
   }
 
-  /* ============================================================
-     reset & base
-     ============================================================ */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
   body {
@@ -63,28 +50,15 @@
     color: var(--text);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
   a { color: inherit; text-decoration: none; }
-
   ::selection { background: var(--pulse); color: #04130d; }
+  :focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; border-radius: 4px; }
 
-  :focus-visible {
-    outline: 2px solid var(--pulse);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
+  .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 
-  .wrap {
-    width: 100%;
-    max-width: var(--maxw);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
-
-  /* shared eyebrow label */
   .eyebrow {
     font-family: var(--mono);
     font-size: 12px;
@@ -99,7 +73,6 @@
     width: 7px; height: 7px;
     border-radius: 50%;
     background: var(--pulse);
-    box-shadow: 0 0 0 0 var(--pulse);
     animation: ping 2.4s ease-out infinite;
   }
   @keyframes ping {
@@ -108,132 +81,63 @@
     100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
   }
 
-  /* ============================================================
-     nav
-     ============================================================ */
+  /* ============ nav ============ */
   .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    position: sticky; top: 0; z-index: 50;
     background: rgba(10,10,15,0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line-soft);
   }
-  .nav__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: -0.01em;
-  }
-  .brand svg { display: block; }
-
-  .nav__links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-  }
-  .nav__links a {
-    font-size: 14px;
-    color: var(--text-dim);
-    transition: color 0.16s ease;
-  }
+  .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 17px; }
+  .nav__links { display: flex; align-items: center; gap: 32px; }
+  .nav__links a { font-size: 14px; color: var(--text-dim); transition: color 0.16s ease; }
   .nav__links a:hover { color: var(--text); }
-
   .nav__cta {
-    font-family: var(--body);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 14px; font-weight: 500;
     color: var(--bg) !important;
     background: var(--text);
-    padding: 8px 16px;
-    border-radius: 8px;
+    padding: 8px 16px; border-radius: 8px;
     transition: opacity 0.16s ease;
   }
   .nav__cta:hover { opacity: 0.85; }
-
   .nav__toggle {
-    display: none;
-    background: none;
-    border: 1px solid var(--line);
-    color: var(--text);
-    width: 40px; height: 40px;
-    border-radius: 8px;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
+    display: none; background: none;
+    border: 1px solid var(--line); color: var(--text);
+    width: 40px; height: 40px; border-radius: 8px; cursor: pointer;
+    align-items: center; justify-content: center;
   }
 
-  /* ============================================================
-     hero
-     ============================================================ */
-  .hero {
-    position: relative;
-    padding-top: clamp(72px, 12vw, 140px);
-    padding-bottom: clamp(48px, 8vw, 96px);
-  }
+  /* ============ hero ============ */
+  .hero { padding-top: clamp(72px, 12vw, 140px); padding-bottom: clamp(48px, 8vw, 96px); }
   .hero__eyebrow { margin-bottom: 28px; }
-
   .hero h1 {
-    font-family: var(--display);
-    font-weight: 600;
+    font-family: var(--display); font-weight: 600;
     font-size: clamp(40px, 7.5vw, 76px);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    max-width: 14ch;
-    margin-bottom: 26px;
+    line-height: 1.02; letter-spacing: -0.03em;
+    max-width: 16ch; margin-bottom: 26px;
   }
-  .hero h1 em {
-    font-style: normal;
-    color: var(--pulse);
-  }
-  .hero__sub {
-    font-size: clamp(16px, 2.2vw, 19px);
-    color: var(--text-dim);
-    max-width: 56ch;
-    margin-bottom: 38px;
-  }
+  .hero h1 em { font-style: normal; color: var(--pulse); }
+  .hero__sub { font-size: clamp(16px, 2.2vw, 19px); color: var(--text-dim); max-width: 56ch; margin-bottom: 38px; }
 
   .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
-    font-family: var(--body);
-    font-size: 15px;
-    font-weight: 500;
-    padding: 12px 22px;
-    border-radius: 10px;
-    cursor: pointer;
+    font-size: 15px; font-weight: 500;
+    padding: 12px 22px; border-radius: 10px; cursor: pointer;
     border: 1px solid transparent;
     transition: all 0.16s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
   }
   .btn--primary { background: var(--pulse); color: #04130d; }
   .btn--primary:hover { box-shadow: 0 0 28px var(--pulse-dim); transform: translateY(-1px); }
   .btn--ghost { background: transparent; color: var(--text); border-color: var(--line); }
   .btn--ghost:hover { background: var(--surface); border-color: rgba(255,255,255,0.18); }
 
-  /* the signature: live pulse waveform */
-  .pulse-line {
-    margin-top: clamp(56px, 9vw, 96px);
-    width: 100%;
-    height: 80px;
-    overflow: visible;
-  }
-  .pulse-line .base   { stroke: rgba(255,255,255,0.10); stroke-width: 1.4; fill: none; }
+  .pulse-line { margin-top: clamp(56px, 9vw, 96px); width: 100%; height: 80px; overflow: visible; }
+  .pulse-line .base { stroke: rgba(255,255,255,0.10); stroke-width: 1.4; fill: none; }
   .pulse-line .signal {
-    stroke: var(--pulse);
-    stroke-width: 2;
-    fill: none;
+    stroke: var(--pulse); stroke-width: 2; fill: none;
     filter: drop-shadow(0 0 6px rgba(52,211,153,0.6));
     stroke-dasharray: 200 2400;
     stroke-dashoffset: 2600;
@@ -241,76 +145,87 @@
   }
   @keyframes sweep { to { stroke-dashoffset: 0; } }
 
-  /* ============================================================
-     generic section
-     ============================================================ */
+  /* ============ sections ============ */
   .section { padding-block: clamp(64px, 10vw, 110px); }
   .section__head { margin-bottom: 48px; }
   .section__head h2 {
-    font-family: var(--display);
-    font-weight: 600;
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(26px, 4vw, 38px);
+    letter-spacing: -0.02em; margin-top: 16px;
+  }
+  .section__head p { color: var(--text-dim); max-width: 52ch; margin-top: 12px; }
+
+  /* ============ about ============ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .about-grid h2 {
+    font-family: var(--display); font-weight: 600;
     font-size: clamp(26px, 4vw, 38px);
     letter-spacing: -0.02em;
     margin-top: 16px;
   }
-  .section__head p {
-    color: var(--text-dim);
-    max-width: 52ch;
-    margin-top: 12px;
-  }
+  .about__body p { color: var(--text-dim); font-size: 16px; margin-bottom: 18px; }
+  .about__body p strong { color: var(--text); font-weight: 500; }
 
-  /* ============================================================
-     products
-     ============================================================ */
-  .products {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
-.card {
-    position: relative;
-    background: var(--surface);
+  .about__values { display: grid; gap: 14px; margin-top: 8px; }
+  .value {
+    background: var(--bg-soft);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-    overflow: hidden;
+    padding: 20px 24px;
+    display: flex; gap: 16px; align-items: flex-start;
   }
-  .card::before {
+  .value__num { font-family: var(--mono); font-size: 12px; color: var(--pulse); padding-top: 3px; }
+  .value h3 { font-family: var(--display); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .value p { font-size: 14px; color: var(--text-dim); }
+
+  /* ============ products (row layout) ============ */
+  .plist { border-top: 1px solid var(--line); }
+  .prow {
+    display: grid;
+    grid-template-columns: 64px 1.2fr 1.6fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 34px 8px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    transition: background 0.2s ease;
+  }
+  .prow::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 2px;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
     background: var(--accent, var(--pulse));
-    opacity: 0.65;
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
-  .card:hover { border-color: rgba(255,255,255,0.16); transform: translateY(-2px); }
+  .prow:hover { background: var(--bg-soft); }
+  .prow:hover::before { opacity: 0.8; }
 
-  .card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
+  .prow__num { font-family: var(--mono); font-size: 13px; color: var(--text-mute); }
+
+  .prow__id h3 {
+    font-family: var(--display); font-weight: 600;
+    font-size: 24px; letter-spacing: -0.01em;
+    margin-bottom: 6px;
   }
+  .prow__meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .tag {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 9px;
-    border-radius: 6px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 6px;
     border: 1px solid var(--line);
     color: var(--accent, var(--pulse));
   }
   .status {
-    font-family: var(--mono);
-    font-size: 11px;
+    font-family: var(--mono); font-size: 11px;
     color: var(--text-mute);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
   }
   .status::before {
     content: "";
@@ -318,151 +233,40 @@
     background: var(--accent, var(--pulse));
   }
 
-  .card h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 24px;
-    letter-spacing: -0.01em;
-    margin-bottom: 10px;
-  }
-  .card__desc { color: var(--text-dim); font-size: 13px; margin-bottom: 14px; line-height: 1.5; }
+  .prow__desc { font-size: 14px; color: var(--text-dim); max-width: 46ch; }
 
-  .feat { list-style: none; margin-bottom: 14px; display: grid; gap: 6px; }
-  .feat li {
-    font-size: 14px;
-    color: var(--text-dim);
-    padding-left: 22px;
-    position: relative;
-  }
-  .feat li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 9px;
-    width: 8px; height: 8px;
-    border-radius: 2px;
-    background: var(--accent, var(--pulse));
-    opacity: 0.7;
-  }
-
-.endpoint {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 22px;
-    word-break: break-all;
-  }
-  .endpoint span { color: var(--accent, var(--pulse)); }
-
-  .card__links { margin-top: auto; display: flex; gap: 18px; }
+  .prow__links { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
   .link {
-    font-size: 14px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 14px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 6px;
     color: var(--text);
     transition: gap 0.16s ease, color 0.16s ease;
+    white-space: nowrap;
   }
   .link:hover { color: var(--accent, var(--pulse)); gap: 9px; }
-  .link svg { transition: transform 0.16s ease; }
   .link--muted { color: var(--text-dim); }
 
-  /* ============================================================
-     roadmap
-     ============================================================ */
-  .roadmap {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    position: relative;
-  }
-  .road {
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 28px;
-  }
-  .road__num {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--pulse);
-    margin-bottom: 18px;
-  }
-  .road__stage {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-mute);
-    border: 1px solid var(--line);
-    padding: 3px 8px;
-    border-radius: 5px;
-    float: right;
-  }
-  .road h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 19px;
-    margin-bottom: 8px;
-  }
-  .road p { font-size: 14px; color: var(--text-dim); }
-
-  .road__context {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-mute);
-    margin-top: 32px;
-    text-align: center;
-  }
-  .road__context span { color: var(--pulse); }
-
-  /* ============================================================
-     contact
-     ============================================================ */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: start;
-  }
+  /* ============ contact ============ */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   .contact__aside h2 {
-    font-family: var(--display);
-    font-weight: 600;
+    font-family: var(--display); font-weight: 600;
     font-size: clamp(28px, 4vw, 40px);
-    letter-spacing: -0.02em;
-    margin: 16px 0 16px;
+    letter-spacing: -0.02em; margin: 16px 0 16px;
   }
   .contact__aside p { color: var(--text-dim); max-width: 40ch; margin-bottom: 28px; }
-  .contact__meta {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--text-dim);
-  }
+  .contact__meta { font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
   .contact__meta a { color: var(--pulse); }
-  .contact__note {
-    margin-top: 18px;
-    font-size: 12px;
-    color: var(--text-mute);
-    max-width: 38ch;
-  }
+  .contact__note { margin-top: 18px; font-size: 12px; color: var(--text-mute); max-width: 38ch; }
 
   form { display: grid; gap: 16px; }
   .field { display: grid; gap: 7px; }
   .field label {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--mono); font-size: 12px;
+    letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--text-mute);
   }
   .field input, .field textarea {
-    font-family: var(--body);
-    font-size: 15px;
-    color: var(--text);
+    font-family: var(--body); font-size: 15px; color: var(--text);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -470,52 +274,27 @@
     transition: border-color 0.16s ease;
     resize: vertical;
   }
-  .field input:focus, .field textarea:focus {
-    outline: none;
-    border-color: var(--pulse);
-  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--pulse); }
   .field input::placeholder, .field textarea::placeholder { color: var(--text-mute); }
-
   form .btn--primary { justify-content: center; width: 100%; margin-top: 4px; }
 
-  .form-msg {
-    font-family: var(--mono);
-    font-size: 13px;
-    min-height: 18px;
-    margin-top: 2px;
-  }
+  .form-msg { font-family: var(--mono); font-size: 13px; min-height: 18px; margin-top: 2px; }
   .form-msg.ok  { color: var(--pulse); }
   .form-msg.err { color: #ff7a7a; }
 
-  /* ============================================================
-     footer
-     ============================================================ */
-  footer {
-    border-top: 1px solid var(--line-soft);
-    padding-block: 40px;
-  }
-  .footer__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
+  /* ============ footer ============ */
+  footer { border-top: 1px solid var(--line-soft); padding-block: 40px; }
+  .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
   .footer__inner small { color: var(--text-mute); font-size: 13px; }
   .footer__links { display: flex; gap: 24px; }
   .footer__links a { font-size: 13px; color: var(--text-dim); }
   .footer__links a:hover { color: var(--text); }
 
-  /* ============================================================
-     responsive
-     ============================================================ */
-  @media (max-width: 820px) {
+  /* ============ responsive ============ */
+  @media (max-width: 860px) {
     .nav__links {
-      position: absolute;
-      top: 64px; left: 0; right: 0;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
+      position: absolute; top: 64px; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0;
       background: var(--bg-soft);
       border-bottom: 1px solid var(--line);
       padding: 8px var(--gutter) 16px;
@@ -523,29 +302,31 @@
     }
     .nav__links.open { display: flex; }
     .nav__links a { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
-    .nav__links .nav__cta {
-      text-align: center;
-      margin-top: 10px;
-      border-bottom: none;
-      color: var(--bg) !important;
-    }
+    .nav__links .nav__cta { text-align: center; margin-top: 10px; border-bottom: none; }
     .nav__toggle { display: inline-flex; }
 
-    .products, .roadmap, .contact-grid { grid-template-columns: 1fr; }
-    .contact-grid { gap: 36px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+
+    .prow {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 28px 4px;
+    }
+    .prow__num { display: none; }
+    .prow__links { flex-direction: row; align-items: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .pulse-line .signal { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
     .dot { animation: none; }
-    .btn, .card, .link { transition: none; }
+    .btn, .prow, .link { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ================= NAV ================= -->
+<!-- ============ NAV ============ -->
 <header class="nav">
   <div class="wrap nav__inner">
     <a href="#top" class="brand" aria-label="Pulse Apps home">
@@ -556,8 +337,8 @@
     </a>
 
     <nav class="nav__links" id="navLinks">
+      <a href="#about">About</a>
       <a href="#products">Products</a>
-      <a href="#roadmap">Roadmap</a>
       <a href="#contact">Contact</a>
       <a href="#contact" class="nav__cta">Get in touch</a>
     </nav>
@@ -570,22 +351,21 @@
 
 <main id="top">
 
-  <!-- ================= HERO ================= -->
+  <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow hero__eyebrow"><span class="dot"></span>Systems &amp; automation tooling</span>
-      <h1>Stop moving your data <em>by hand</em>.</h1>
+      <span class="eyebrow hero__eyebrow"><span class="dot"></span>Independent software studio</span>
+      <h1>Software built with <em>pulse</em>.</h1>
       <p class="hero__sub">
-        Pulse Apps builds lightweight automation tools for small businesses — capturing,
-        moving, and transforming data so the repetitive work runs itself. No bloated
-        platforms, no per-seat tax. Just clean tools that do one job well.
+        Pulse Apps is an independent software studio in Pretoria, South Africa.
+        We build focused tools that each solve one real problem properly. No bloat,
+        no per-seat tax, no feature graveyards. Just software that works.
       </p>
       <div class="btn-row">
         <a href="#products" class="btn btn--primary">See the products</a>
-        <a href="#contact" class="btn btn--ghost">Talk to us</a>
+        <a href="#about" class="btn btn--ghost">Our story</a>
       </div>
 
-      <!-- SIGNATURE: live pulse waveform -->
       <svg class="pulse-line" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
         <path class="base"   d="M0,50 L90,50 L98,44 L106,50 L118,50 L123,58 L130,14 L138,66 L144,50 L170,50 L180,43 L192,50 L330,50 L338,44 L346,50 L358,50 L363,58 L370,14 L378,66 L384,50 L410,50 L420,43 L432,50 L570,50 L578,44 L586,50 L598,50 L603,58 L610,14 L618,66 L624,50 L650,50 L660,43 L672,50 L810,50 L818,44 L826,50 L838,50 L843,58 L850,14 L858,66 L864,50 L890,50 L900,43 L912,50 L1050,50 L1058,44 L1066,50 L1078,50 L1083,58 L1090,14 L1098,66 L1104,50 L1130,50 L1140,43 L1152,50 L1200,50"/>
         <path class="signal" d="M0,50 L90,50 L98,44 L106,50 L118,50 L123,58 L130,14 L138,66 L144,50 L170,50 L180,43 L192,50 L330,50 L338,44 L346,50 L358,50 L363,58 L370,14 L378,66 L384,50 L410,50 L420,43 L432,50 L570,50 L578,44 L586,50 L598,50 L603,58 L610,14 L618,66 L624,50 L650,50 L660,43 L672,50 L810,50 L818,44 L826,50 L838,50 L843,58 L850,14 L858,66 L864,50 L890,50 L900,43 L912,50 L1050,50 L1058,44 L1066,50 L1078,50 L1083,58 L1090,14 L1098,66 L1104,50 L1130,50 L1140,43 L1152,50 L1200,50"/>
@@ -593,37 +373,93 @@
     </div>
   </section>
 
-  <!-- ================= PRODUCTS ================= -->
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about" style="background: var(--bg-soft); border-block: 1px solid var(--line-soft);">
+    <div class="wrap">
+      <div class="about-grid">
+
+        <div class="about__body">
+          <span class="eyebrow">// About</span>
+          <h2>Built by one person.<br>Shipped for real people.</h2>
+          <p style="margin-top: 18px;">
+            <strong>Pulse Apps is the work of a systems and integration specialist</strong> based in
+            Pretoria, South Africa. By trade: enterprise data pipelines, document automation,
+            and the unglamorous plumbing that keeps businesses running.
+          </p>
+          <p>
+            Pulse Apps exists because the same problems that cost enterprises millions
+            also quietly eat the weeks of small businesses, communities, and individuals.
+            They just never get tools built for them.
+          </p>
+          <p>
+            <strong>The name means what it says.</strong> A pulse is a signal: small, constant,
+            alive. Every product here started as a real problem someone actually had,
+            and each one ships, runs, and improves. That is the studio. That is the promise.
+          </p>
+        </div>
+
+        <div class="about__values">
+          <div class="value">
+            <span class="value__num">01</span>
+            <div>
+              <h3>One problem, solved properly</h3>
+              <p>Every product does one job end to end. No feature sprawl, no upsells.</p>
+            </div>
+          </div>
+          <div class="value">
+            <span class="value__num">02</span>
+            <div>
+              <h3>Shipped, not promised</h3>
+              <p>Everything on this page is live and running on real infrastructure right now.</p>
+            </div>
+          </div>
+          <div class="value">
+            <span class="value__num">03</span>
+            <div>
+              <h3>Built for our context</h3>
+              <p>South African problems deserve software designed here, not adapted from elsewhere.</p>
+            </div>
+          </div>
+          <div class="value">
+            <span class="value__num">04</span>
+            <div>
+              <h3>Owned, not rented</h3>
+              <p>Lightweight, self-hosted, honest tools. Your data stays yours.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
   <section class="section" id="products">
     <div class="wrap">
       <div class="section__head">
         <span class="eyebrow">// Products</span>
-        <h2>Four tools, shipping now</h2>
-        <p>Each Pulse Apps product solves one concrete problem end to end — built to be self-hosted, owned, and run without a team.</p>
+        <h2>The lineup</h2>
+        <p>Four tools. Each one born from a real problem, built end to end, and live today.</p>
       </div>
 
-      <div class="products">
-<div class="products">
+      <div class="plist">
 
         <!-- DataDrop -->
-        <article class="card" style="--accent: var(--data);">
-          <div class="card__top">
-            <span class="tag">Automation</span>
-            <span class="status">Live</span>
+        <article class="prow" style="--accent: var(--data);">
+          <span class="prow__num">01</span>
+          <div class="prow__id">
+            <h3>DataDrop</h3>
+            <div class="prow__meta">
+              <span class="tag">Automation</span>
+              <span class="status">Live</span>
+            </div>
           </div>
-          <h3>DataDrop</h3>
-          <p class="card__desc">
-            Form-to-database automation. Point any contact form at a DataDrop endpoint and
-            every submission is captured, stored, and exportable as CSV — automatically.
+          <p class="prow__desc">
+            Form-to-database automation. Point any contact form at a DataDrop endpoint
+            and every submission is captured, stored, and exportable as CSV. No more
+            copying enquiries out of your inbox.
           </p>
-          <ul class="feat">
-            <li>Drop-in endpoint for any web form</li>
-            <li>Every submission stored and searchable</li>
-            <li>One-click CSV export</li>
-            <li>No more copying out of your inbox</li>
-          </ul>
-          <div class="endpoint">POST <span>core-engine-production-6428.up.railway.app</span></div>
-          <div class="card__links">
+          <div class="prow__links">
             <a class="link" href="https://core-engine-production-6428.up.railway.app" target="_blank" rel="noopener">
               Open live <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -634,23 +470,21 @@
         </article>
 
         <!-- Imali -->
-        <article class="card" style="--accent: var(--imali);">
-          <div class="card__top">
-            <span class="tag">Social finance</span>
-            <span class="status">Live</span>
+        <article class="prow" style="--accent: var(--imali);">
+          <span class="prow__num">02</span>
+          <div class="prow__id">
+            <h3>Imali</h3>
+            <div class="prow__meta">
+              <span class="tag">Social finance</span>
+              <span class="status">Live</span>
+            </div>
           </div>
-          <h3>Imali</h3>
-          <p class="card__desc">
-            A social finance and stokvel platform built for South Africa's informal economy — digital wallets, group savings, and money movement.
+          <p class="prow__desc">
+            A social finance and stokvel platform for South Africa's informal economy.
+            Digital wallets, group savings, and money movement people already trust,
+            made digital and transparent.
           </p>
-          <ul class="feat">
-            <li>Ledger-based wallets</li>
-            <li>Stokvel &amp; savings group management</li>
-            <li>Bill splitting and P2P payments</li>
-            <li>Investment clubs</li>
-          </ul>
-          <div class="endpoint">Built on <span>ASP.NET Core 8 MVC</span></div>
-          <div class="card__links">
+          <div class="prow__links">
             <a class="link" href="https://imali-production.up.railway.app" target="_blank" rel="noopener">
               Open live <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -661,23 +495,21 @@
         </article>
 
         <!-- CardVault -->
-        <article class="card" style="--accent: var(--cardvault);">
-          <div class="card__top">
-            <span class="tag">Utility</span>
-            <span class="status">Live</span>
+        <article class="prow" style="--accent: var(--cardvault);">
+          <span class="prow__num">03</span>
+          <div class="prow__id">
+            <h3>CardVault</h3>
+            <div class="prow__meta">
+              <span class="tag">Utility</span>
+              <span class="status">Live</span>
+            </div>
           </div>
-          <h3>CardVault</h3>
-          <p class="card__desc">
-            Your loyalty cards, business cards, IDs, and drivers licenses — all in one place. Share with friends and family. Track points and spend locations.
+          <p class="prow__desc">
+            Your loyalty cards, business cards, IDs, and licenses in one place. Share
+            with friends and family, track points and spend locations. Built when
+            Stocard shut down and left millions of users stranded.
           </p>
-          <ul class="feat">
-            <li>Store loyalty, business, and ID cards</li>
-            <li>Share cards with friends and family</li>
-            <li>Track points and last spend location</li>
-            <li>No ads, no upselling — just your cards</li>
-          </ul>
-          <div class="endpoint">Built on <span>ASP.NET Core · Railway</span></div>
-          <div class="card__links">
+          <div class="prow__links">
             <a class="link" href="https://cardvault-production-b835.up.railway.app" target="_blank" rel="noopener">
               Open live <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -685,24 +517,20 @@
         </article>
 
         <!-- Palette -->
-        <article class="card" style="--accent: var(--palette);">
-          <div class="card__top">
-            <span class="tag">Music</span>
-            <span class="status">In development</span>
+        <article class="prow" style="--accent: var(--palette);">
+          <span class="prow__num">04</span>
+          <div class="prow__id">
+            <h3>Palette</h3>
+            <div class="prow__meta">
+              <span class="tag">Music</span>
+              <span class="status">In development</span>
+            </div>
           </div>
-          <h3>Palette</h3>
-          <p class="card__desc">
+          <p class="prow__desc">
             A discovery platform for finding local artists and musicians in your area.
             Built to connect communities with the talent on their doorstep.
           </p>
-          <ul class="feat">
-            <li>Discover local artists and musicians</li>
-            <li>Browse by genre and location</li>
-            <li>Artist profiles and portfolios</li>
-            <li>Connect directly with talent</li>
-          </ul>
-          <div class="endpoint">Built on <span>ASP.NET Core · PostgreSQL</span></div>
-          <div class="card__links">
+          <div class="prow__links">
             <a class="link" href="https://palette-production-23ae.up.railway.app" target="_blank" rel="noopener">
               Preview <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 10 L10 3 M5 3 H10 V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -710,93 +538,20 @@
         </article>
 
       </div>
-      </div>
     </div>
   </section>
 
-  <!-- ================= ROADMAP ================= -->
-  <section class="section" id="roadmap" style="background: var(--bg-soft); border-block: 1px solid var(--line-soft);">
-    <div class="wrap">
-      <div class="section__head">
-        <span class="eyebrow">// Roadmap</span>
-        <h2>What's next on the Core Engine</h2>
-        <p>DataDrop runs on the Pulse Apps Core Engine. These are the capabilities landing on it next — each one removes another manual step from your week.</p>
-      </div>
-
-      <div class="roadmap">
-        <article class="road">
-          <span class="road__stage">Next</span>
-          <div class="road__num">01</div>
-          <h3>Excel automation</h3>
-          <p>Push captured data straight into formatted spreadsheets — templates, formulas, and updates handled for you.</p>
-        </article>
-        <article class="road">
-          <span class="road__stage">Soon</span>
-          <div class="road__num">02</div>
-          <h3>PDF extraction</h3>
-          <p>Pull structured data out of invoices, statements, and forms — turning documents into clean, usable records.</p>
-        </article>
-        <article class="road">
-          <span class="road__stage">Planned</span>
-          <div class="road__num">03</div>
-          <h3>Report scheduling</h3>
-          <p>Set it once and get the exports you need, delivered on a schedule — daily, weekly, or however you work.</p>
-        </article>
-      </div>
-
-      <p class="road__context">One engine. <span>One less thing</span> for you to do by hand.</p>
-    </div>
-  </section>
-<!-- ================= IMALI ROADMAP ================= -->
-<section class="section" id="imali-roadmap" style="border-block: 1px solid var(--line-soft);">
-  <div class="wrap">
-    <div class="section__head">
-      <span class="eyebrow">// Imali Roadmap</span>
-      <h2>What's coming for Imali</h2>
-      <p>Imali is live and growing. Here's what's being built next — each phase brings the informal economy one step closer to full digital finance.</p>
-    </div>
-
-    <div class="roadmap">
-      <article class="road">
-        <span class="road__stage">Now</span>
-        <div class="road__num" style="color: var(--imali);">01</div>
-        <h3>Stokvel management</h3>
-        <p>Group savings, ledger-based wallets, and stokvel management — live and useable today.</p>
-      </article>
-      <article class="road">
-        <span class="road__stage">Next</span>
-        <div class="road__num" style="color: var(--imali);">02</div>
-        <h3>P2P payments & bill splitting</h3>
-        <p>Send money between members, split bills, and track who owes what — no more WhatsApp arguments.</p>
-      </article>
-      <article class="road">
-        <span class="road__stage">Soon</span>
-        <div class="road__num" style="color: var(--imali);">03</div>
-        <h3>Unbanked payment rails</h3>
-        <p>Partnering with EFT Corporation's Eclipse API to bring regulated wallet infrastructure to unbanked users.</p>
-      </article>
-      <article class="road">
-        <span class="road__stage">Later</span>
-        <div class="road__num" style="color: var(--imali);">04</div>
-        <h3>Investment clubs & remittance</h3>
-        <p>Group investment tracking and cross-border remittance — money movement for communities, not just individuals.</p>
-      </article>
-    </div>
-
-    <p class="road__context">Built for <span>South Africa's informal economy</span>. Designed for everyone.</p>
-  </div>
-</section>
-  <!-- ================= CONTACT ================= -->
-  <section class="section" id="contact">
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact" style="background: var(--bg-soft); border-top: 1px solid var(--line-soft);">
     <div class="wrap">
       <div class="contact-grid">
 
         <div class="contact__aside">
           <span class="eyebrow">// Contact</span>
-          <h2>Tell us what you're automating</h2>
-          <p>Have a workflow that eats your week? Send the details and we'll tell you whether Pulse Apps can take it off your plate.</p>
+          <h2>Tell us what you need built</h2>
+          <p>Have a workflow that eats your week, or an idea worth shipping? Send the details and we'll tell you whether Pulse Apps can take it on.</p>
           <p class="contact__meta">Or email <a href="mailto:sandrocampo210@gmail.com">sandrocampo210@gmail.com</a></p>
-          <p class="contact__note">↳ This form runs on DataDrop — the same product on this page is capturing your message.</p>
+          <p class="contact__note">↳ This form runs on DataDrop. The same product on this page is capturing your message.</p>
         </div>
 
         <form id="enquiry" novalidate>
@@ -810,7 +565,7 @@
           </div>
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="What would you like to automate?" required></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="What would you like built or automated?" required></textarea>
           </div>
           <button type="submit" class="btn btn--primary" id="submitBtn">Send enquiry</button>
           <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
@@ -822,30 +577,23 @@
 
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap footer__inner">
-    <small>© <span id="year"></span> Pulse Apps · Systems &amp; automation tools</small>
+    <small>© <span id="year"></span> Pulse Apps · Software built with pulse · Pretoria, South Africa</small>
     <div class="footer__links">
+      <a href="#about">About</a>
       <a href="#products">Products</a>
-      <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/Pulse-Apps-Business" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/company/pulse-apps" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </footer>
 
 <script>
-  /* ============================================================
-     CONFIG  —  set this before you deploy
-     ------------------------------------------------------------
-     Point this at your DataDrop submission endpoint. The endpoint
-     accepts any key/value pairs, so name / email / message post as-is.
-     If the route is ever wrong, the form falls back to a mailto link.
-     ============================================================ */
   const DATADROP_ENDPOINT = "https://core-engine-production-6428.up.railway.app/api/Pipeline/submit-form";
   const FALLBACK_EMAIL    = "sandrocampo210@gmail.com";
 
-  /* ---- mobile nav ---- */
   const toggle = document.getElementById("navToggle");
   const links  = document.getElementById("navLinks");
   toggle.addEventListener("click", () => {
@@ -859,10 +607,8 @@
     })
   );
 
-  /* ---- footer year ---- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---- contact form ---- */
   const form = document.getElementById("enquiry");
   const msg  = document.getElementById("formMsg");
   const btn  = document.getElementById("submitBtn");
@@ -900,13 +646,12 @@
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Bad status " + res.status);
-      setMsg("Got it — we'll be in touch shortly.", "ok");
+      setMsg("Got it. We'll be in touch shortly.", "ok");
       form.reset();
     } catch (err) {
-      // graceful fallback: open a pre-filled email instead of failing silently
-      setMsg("Couldn't reach the server — opening your email app instead.", "err");
-      const subject = encodeURIComponent("Pulse Apps enquiry — " + data.name);
-      const body    = encodeURIComponent(data.message + "\n\n— " + data.name + " (" + data.email + ")");
+      setMsg("Couldn't reach the server. Opening your email app instead.", "err");
+      const subject = encodeURIComponent("Pulse Apps enquiry: " + data.name);
+      const body    = encodeURIComponent(data.message + "\n\n" + data.name + " (" + data.email + ")");
       window.location.href = "mailto:" + FALLBACK_EMAIL + "?subject=" + subject + "&body=" + body;
     } finally {
       btn.disabled = false;
